@@ -99,3 +99,5 @@ All cleaning happens in `scripts/2_data_clean.ipynb`. Raw files are never edited
 
 [Hilquias S. E. Chiquete] · YSE Environmental Data Science Certificate, 2026–2027
 
+## AI Disclosure
+I used Claude Opus 5.6 as an aid to write my README. The research question is my own. I found the datasets myself, and all data cleaning steps were determined on my own. I used Claude and YSE Environmental Data Science Certificate material as a writing aid to organize the steps I completed on my own into this organized README.
