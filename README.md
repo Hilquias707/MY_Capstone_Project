@@ -23,8 +23,8 @@ All data come from the **ONS Open Data Portal** ([dados.ons.org.br](https://dado
 
 | Dataset (ONS identifier) | What it contains | Coverage | Date downloaded |
 |---|---|---|---|
-| Wind curtailment: `restricao_coff_eolica_usi` | Curtailment of wind plant groups, every 30 minutes: verified generation, reference (potential) generation, restriction reason | Oct 2021 to present | [YYYY-MM-DD] |
-| Solar curtailment: `restricao_coff_fotovoltaica` | Same structure, for solar photovoltaic plant groups | Apr 2024 to present | [YYYY-MM-DD] |
+| Wind curtailment: `restricao_coff_eolica_usi` | Curtailment of wind plant groups, every 30 minutes: verified generation, reference (potential) generation, restriction reason | Oct 2021 to present | [2026-12-20] |
+| Solar curtailment: `restricao_coff_fotovoltaica` | Same structure, for solar photovoltaic plant groups | Apr 2024 to present | [2026-12-20] |
 
 **Unit of observation:** one plant group (`id_ons`) in one 30-minute interval (`din_instante`, Brasília time).
 
@@ -32,7 +32,7 @@ All data come from the **ONS Open Data Portal** ([dados.ons.org.br](https://dado
 
 **Why the data are not in this repository:** the combined files have several million rows and exceed GitHub's 25 MB upload limit. Anyone can rebuild them by running `scripts/1_data_download.ipynb`. ONS may revise past months after publication, so results can change slightly depending on the download date.
 
-A full data dictionary (25 columns, with units) is in `scripts/2_data_clean.ipynb`, Step 3.
+A full data dictionary (25 columns, with units) is in `scripts/2_data_clean.ipynb`, Step 0.
 
 ## Repository structure
 
@@ -85,7 +85,7 @@ All cleaning happens in `scripts/2_data_clean.ipynb`. Raw files are never edited
 - **Restricted intervals without a reference value** were kept with `NA` curtailment and counted in Step 7 of the cleaning script.
 - **Columns added by ONS in recent years** (connection point, operating company, minutes of restriction, ONS-calculated non-delivered generation) are not available for the whole series. Their coverage by year is checked in the cleaning script before being used.
 - **Solar series is shorter** than the wind series (Apr 2024 vs. Oct 2021), which limits comparisons between the two sources.
-- **Restriction reason codes** were confirmed in an independent repository that uses the same data ([pcwaguilera/curtailment-ons](https://github.com/pcwaguilera/curtailment-ons)), not in official ONS documentation.
+- **Restriction reason codes** were confirmed in an independent way
 
 ## Status and next steps
 
@@ -97,4 +97,5 @@ All cleaning happens in `scripts/2_data_clean.ipynb`. Raw files are never edited
 
 ## Author
 
-[Your name] · YSE Environmental Data Science Certificate, 2026–2027
+[Hilquias S. E. Chiquete] · YSE Environmental Data Science Certificate, 2026–2027
+
