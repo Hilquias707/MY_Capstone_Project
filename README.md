@@ -1,6 +1,6 @@
 # Renewable Energy Curtailment in Brazil's National Interconnected System (SIN)
 
-Brazil has rapidly expanded its wind and solar generation, but part of this energy is never used. When supply exceeds demand, or when the transmission grid cannot carry the power, the national grid operator (ONS) orders plants to reduce their output. This is known as *curtailment* (in Brazil, *constrained-off*). This project measures how much wind and solar energy is curtailed in the SIN, when it happens, and how much green hydrogen this surplus could produce if it were sent to electrolyzers.
+Brazil has rapidly expanded its wind and solar renewable generation, but part of this energy cant be used. When supply exceeds demand, or when the transmission grid cannot carry the power, the national grid operator (ONS) orders plants to reduce their output. This is known as *curtailment* (or *constrained-off*). This project measures how much renewable wind and solar energy is curtailed in Brasil over the last 5 years.
 
 Curtailment tends to grow when the load curve has a deeper "valley":
 
@@ -8,14 +8,13 @@ Curtailment tends to grow when the load curve has a deeper "valley":
 
 ## Research question
 
-**How much wind and solar energy is curtailed in Brazil's National Interconnected System, when does it happen, and how much hydrogen could be produced from it?**
+**How much wind and solar energy is curtailed in Brazil's National Interconnected System over the last 5 years, when does it happen, and what is the future trendence? **
 
 Sub-questions:
-
 1. What is the volume of curtailed wind and solar energy in the SIN, by subsystem and month?
 2. During which hours and months does curtailment concentrate, and does it coincide with very low marginal operating costs (CMO)?
 3. Does curtailment occur during the hours of lowest demand, and does it track the peak-to-average load ratio of each subsystem?
-4. How much hydrogen (H₂) could be produced from this surplus, and how much water would that require?
+4. How much hydrogen (H₂) could be produced from this surplus, and how much water would that require? (Questão optional)
 
 ## Data
 
@@ -23,16 +22,16 @@ All data come from the **ONS Open Data Portal** ([dados.ons.org.br](https://dado
 
 | Dataset (ONS identifier) | What it contains | Coverage | Date downloaded |
 |---|---|---|---|
-| Wind curtailment: `restricao_coff_eolica_usi` | Curtailment of wind plant groups, every 30 minutes: verified generation, reference (potential) generation, restriction reason | Oct 2021 to present | [2026-12-20] |
-| Solar curtailment: `restricao_coff_fotovoltaica` | Same structure, for solar photovoltaic plant groups | Apr 2024 to present | [2026-12-20] |
+| Wind curtailment: `restricao_coff_eolica_usi` | Curtailment of wind plant groups, every 30 minutes: verified generation, reference (potential) generation, restriction reason | Oct 2021 to present | [2026-12-26] |
+| Solar curtailment: `restricao_coff_fotovoltaica` | Same structure, for solar photovoltaic plant groups | Apr 2024 to present | [2026-12-26] |
 
 **Unit of observation:** one plant group (`id_ons`) in one 30-minute interval (`din_instante`, Brasília time).
 
 **Restriction reasons** (`cod_razaorestricao`): `ENE` energy surplus (supply exceeds demand), `REL` external unavailability (grid equipment), `CNF` grid reliability, `PAR` access-permit limits. `ENE` is the closest to "surplus energy" in the sense used in this project.
 
-**Why the data are not in this repository:** the combined files have several million rows and exceed GitHub's 25 MB upload limit. Anyone can rebuild them by running `scripts/1_data_download.ipynb`. ONS may revise past months after publication, so results can change slightly depending on the download date.
+**Why the data are not in this repository:** the combined files have several million rows and exceed GitHub's MB upload limit. Anyone can rebuild them by running `scripts/1_data_download.ipynb`. ONS may revise past months after publication, so results can change slightly depending on the download date. To obtain the results shown, you must use the same period as the one used here. 
 
-A full data dictionary (25 columns, with units) is in `scripts/2_data_clean.ipynb`, Step 0.
+A full data dictionary (25 columns, with units) is in `scripts/2_data_clean.ipynb`, Before Step 0.
 
 ## Repository structure
 
@@ -48,6 +47,7 @@ My_Capstone_Project/
 │   └── coff_clean.parquet                   <- analysis-ready file (script 2)
 ├── figures/             <- plots and tables from analysis scripts (coming next)
 └── scripts/             <- notebooks, numbered in the order they run
+    ├── 0_prompt_Project_Setup.ipynb
     ├── 1_data_download.ipynb
     └── 2_data_clean.ipynb
 ```
@@ -65,6 +65,7 @@ Run the scripts in this order:
 
 | Order | Script | Reads | Writes |
 |---|---|---|---|
+| 0 | `0_prompt_Project_Setup.ipynb` | Nothing (only mounts Google Drive) | Folders `raw_data/`, `clean_data/`, `figures/`, `scripts/` |
 | 1 | `1_data_download.ipynb` | ONS Open Data API | `raw_data/wind_power/`, `raw_data/photovoltaics/`, `clean_data/coff_*_completo.parquet` |
 | 2 | `2_data_clean.ipynb` | `clean_data/coff_*_completo.parquet` | `clean_data/coff_clean.parquet` |
 
@@ -101,3 +102,4 @@ All cleaning happens in `scripts/2_data_clean.ipynb`. Raw files are never edited
 
 ## AI Disclosure
 I used Claude Opus 5.6 as an aid to write my README. The research question is my own. I found the datasets myself, and all data cleaning steps were determined on my own. I used Claude and YSE Environmental Data Science Certificate material as a writing aid to organize the steps I completed on my own into this organized README.
+
